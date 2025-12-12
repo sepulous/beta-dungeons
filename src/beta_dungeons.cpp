@@ -1018,11 +1018,11 @@ static inline bool generate_dungeons(World *world, int var3, int var4, int var5,
         for(var11 = var4 - 1; var11 <= var4 + var6 + 1; ++var11) {
             for(var12 = var5 - var8 - 1; var12 <= var5 + var8 + 1; ++var12) {
                 uint8_t var13 = getBlockID(world, var10, var11, var12);
-                if(var11 == var4 - 1 && !(var13 != AIR)) {
+                if(var11 == var4 - 1 && (var13 == AIR || var13 == LAVA || var13 == MOVING_WATER)) {
                     return false;
                 }
 
-                if(var11 == var4 + var6 + 1 && !(var13 != AIR)) {
+                if(var11 == var4 + var6 + 1 && (var13 == AIR || var13 == LAVA || var13 == MOVING_WATER)) {
                     return false;
                 }
 
