@@ -1005,7 +1005,7 @@ uint8_t getBlockID(World *world, int x, int y, int z) {
     return c.blocks[cx << 11 | cz << 7 | cy];
 }
 
-static inline bool generate_dungeons(World *world, int var3, int var4, int var5, uint64_t *rng, int *x, int *z) {
+static inline bool generate_dungeons(World *world, int var3, int var4, int var5, uint64_t *rng, int *x, int *y, int *z) {
     uint8_t var6 = 3;
     int var7 = nextInt(rng, 2) + 2;
     int var8 = nextInt(rng, 2) + 2;
@@ -1033,8 +1033,9 @@ static inline bool generate_dungeons(World *world, int var3, int var4, int var5,
         }
     }
     if(var9 >= 1 && var9 <= 5) {
-        *x = var3 - var7 - 1; 
-        *z = var5 - var8 - 1;
+        *x = var3;
+        *y = var4;
+        *z = var5;
         return true;
     }
     return false;
@@ -1078,10 +1079,11 @@ DungeonResult chunkHasDungeon(World *world, int chunkX, int chunkZ) {
         var14 = var4 + nextInt(&rng, 16) + 8;
         var15 = nextInt(&rng, 128);
         var16 = var5 + nextInt(&rng, 16) + 8;
-        int x, z;
-        if (generate_dungeons(world, var14, var15, var16, &rng, &x, &z)) {
+        int x, y, z;
+        if (generate_dungeons(world, var14, var15, var16, &rng, &x, &y, &z)) {
             result.has_dungeon = true;
             result.x = x;
+            result.y = y;
             result.z = z;
             return result;
         }

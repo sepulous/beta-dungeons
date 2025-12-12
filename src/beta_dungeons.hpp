@@ -14,7 +14,7 @@ typedef struct {
 } World;
 
 typedef struct {
-    int x, z;
+    int x, y, z;
     bool has_dungeon;
 } DungeonResult;
 
